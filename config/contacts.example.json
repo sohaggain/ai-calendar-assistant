@@ -1,0 +1,8 @@
+{
+  "john": {
+    "email": "john@example.com"
+  },
+  "maria": {
+    "email": "maria@example.com"
+  }
+}

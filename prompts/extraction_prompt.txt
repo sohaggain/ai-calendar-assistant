@@ -1,0 +1,50 @@
+# Extraction Prompt — Reference Examples
+
+These examples are for documentation/testing purposes. They illustrate the
+expected tool-call output for a given user message and are used in
+`tests/unit/test_nlu_agent.py` as fixtures (with the LLM call mocked).
+
+### Example 1
+Input: "Book a 30-minute meeting with John tomorrow."
+Expected tool input:
+```json
+{
+  "is_booking_request": true,
+  "attendee_name": "John",
+  "duration_minutes": 30,
+  "date_phrase": "tomorrow",
+  "time_phrase": null,
+  "title": "Meeting with John",
+  "missing_fields": []
+}
+```
+
+### Example 2
+Input: "Schedule something with Maria next Monday afternoon for an hour."
+Expected tool input:
+```json
+{
+  "is_booking_request": true,
+  "attendee_name": "Maria",
+  "duration_minutes": 60,
+  "date_phrase": "next Monday",
+  "time_phrase": "afternoon",
+  "title": "Meeting with Maria",
+  "missing_fields": []
+}
+```
+
+### Example 3
+Input: "Can we talk sometime?"
+Expected tool input:
+```json
+{
+  "is_booking_request": true,
+  "attendee_name": null,
+  "duration_minutes": null,
+  "date_phrase": null,
+  "time_phrase": null,
+  "title": null,
+  "missing_fields": ["attendee_name", "date_phrase"]
+}
+```

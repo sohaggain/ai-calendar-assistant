@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  ai-calendar-assistant:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ai-calendar-assistant:latest
+    container_name: ai-calendar-assistant
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    volumes:
+      # Mount credentials/contacts at runtime rather than baking into the image
+      - ../config/token.json:/app/config/token.json:ro
+      - ../config/contacts.json:/app/config/contacts.json:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
